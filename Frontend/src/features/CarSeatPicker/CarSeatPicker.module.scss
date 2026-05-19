@@ -1,0 +1,395 @@
+.seatPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.firstLineSeatRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.seatRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.aisle {
+  height: 8px;
+}
+
+.seat {
+  min-width: 0;
+  min-height: 64px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  color: inherit;
+
+  &:focus-visible {
+    outline: 2px solid rgba(22, 119, 255, 0.6);
+    outline-offset: 2px;
+  }
+
+  :global(.ant-tag) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 3px;
+    margin: 5px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    overflow: hidden;
+    white-space: normal;
+  }
+
+  :global(.ant-rate) {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  :global(.ant-rate-star) {
+    margin-inline-end: 2px;
+  }
+
+  :global(.ant-btn) {
+    max-width: 100%;
+    height: auto;
+    min-height: 22px;
+    font-size: 11px;
+    line-height: 1.2;
+    padding-inline: 6px;
+    white-space: normal;
+  }
+}
+
+.seatActive {
+  cursor: pointer;
+  transition:
+          transform 0.06s ease,
+          box-shadow 0.06s ease,
+          border-color 0.06s ease;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+}
+
+.seatGhost {
+  border: none;
+  background: transparent;
+  cursor: default;
+  box-shadow: none;
+  pointer-events: none;
+
+  &:hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+.seatSelected {
+  border-color: rgba(22, 119, 255, 0.9);
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.15);
+}
+
+.seatDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.seatLabel {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.seatHint {
+  font-size: 12px;
+  opacity: 0.75;
+  line-height: 1.2;
+}
+
+.seatTopHint {
+  text-align: center;
+}
+
+.seatLegend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0.85;
+  flex-wrap: wrap;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.legendFree {
+  background: #fff;
+}
+
+.legendSelected {
+  background: rgba(22, 119, 255, 0.35);
+  border-color: rgba(22, 119, 255, 0.7);
+}
+
+.legendBusy {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.requestParticipantTag {
+  cursor: default;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.participantName {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.participantRating {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.participantLinks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+}
+
+.participantLinkContainer {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.leaderIconWrapper {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.rateWrapper {
+  max-width: 100%;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.kickButton {
+  margin-top: 4px;
+}
+
+@media (max-width: 430px) {
+  .seatPicker {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .firstLineSeatRow {
+    grid-template-columns: 0.6fr 1.8fr 0.6fr;
+    gap: 6px;
+  }
+
+  .seatRow {
+    gap: 6px;
+  }
+
+  .aisle {
+    height: 4px;
+  }
+
+  .seat {
+    min-height: 58px;
+    padding: 6px 4px;
+    border-radius: 10px;
+
+    :global(.ant-tag) {
+      padding: 2px;
+      margin-top: 4px;
+      gap: 1px;
+    }
+
+    :global(.ant-rate) {
+      font-size: 12px;
+    }
+
+    :global(.ant-rate-star) {
+      margin-inline-end: 1px;
+    }
+
+    :global(.ant-btn) {
+      min-height: 20px;
+      font-size: 10px;
+      padding-inline: 4px;
+    }
+  }
+
+  .seatLabel {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .seatHint {
+    font-size: 11px;
+  }
+
+  .avatar {
+    width: 20px;
+    height: 20px;
+  }
+
+  .participantName {
+    font-size: 11px;
+  }
+
+  .participantRating {
+    font-size: 12px;
+  }
+
+  .participantLinkContainer {
+    width: 18px;
+    height: 18px;
+  }
+
+  .leaderIconWrapper {
+    width: 18px;
+    height: 18px;
+  }
+
+  .participantLinks {
+    gap: 2px;
+  }
+
+  .seatLegend {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .legendDot {
+    width: 8px;
+    height: 8px;
+    margin-right: 3px;
+  }
+
+  .seatTopHint {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .seatPicker {
+    padding: 6px;
+  }
+
+  .firstLineSeatRow {
+    grid-template-columns: 0.4fr 2fr 0.4fr;
+    gap: 4px;
+  }
+
+  .seatRow {
+    gap: 4px;
+  }
+
+  .seat {
+    padding: 5px 3px;
+
+    :global(.ant-rate) {
+      font-size: 11px;
+    }
+  }
+
+  .seatHint {
+    font-size: 10px;
+  }
+
+  .participantName {
+    font-size: 10px;
+  }
+
+  .participantRating {
+    font-size: 11px;
+  }
+
+  .avatar {
+    width: 18px;
+    height: 18px;
+  }
+
+  .participantLinkContainer {
+    width: 16px;
+    height: 16px;
+  }
+}

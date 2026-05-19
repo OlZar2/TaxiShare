@@ -1,0 +1,14 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: "Roboto", sans-serif;
+}
+.page{
+    max-width: 1440px;
+    margin: 0 auto;   
+}
+.background{
+    background-color: #eaeefe;
+    min-height: 100vh;
+}

@@ -1,0 +1,60 @@
+.requestsContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.requestsFilterContainer{
+  margin: 0 auto;
+}
+.paginationContainer{
+  padding-top: 10px;
+}
+.requestsFilterContainer{
+  padding: 10px;
+}
+.notFoundText{
+  margin: 0;
+  color: #848484;
+  text-align: center;
+}
+.requestsLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.legendColor {
+  width: 24px;
+  height: 16px;
+  border-radius: 6px;
+  display: inline-block;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.oldColor {
+  border: 2px solid #1668DC;
+}
+
+.activeColor {
+  border: 2px solid #52c41a;
+}
+
+.candidateColor {
+  border: 2px solid #faad14;
+}
+
+.driverColor {
+  border: 2px solid #F5222D;
+}

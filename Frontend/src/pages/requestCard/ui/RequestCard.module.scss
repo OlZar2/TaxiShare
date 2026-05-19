@@ -1,0 +1,184 @@
+﻿.skeletonCard {
+  width: 600px;
+  height: 300px;
+  border-radius: 6px;
+  background: linear-gradient(
+                  90deg,
+                  rgba(#979797, 0) 0,
+                  rgba(#979797, 0.2) 20%,
+                  rgba(#979797, 0.5) 60%,
+                  rgba(#979797, 0)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+  flex-shrink: 0;
+  margin: 10px auto 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+.requestFormCard{
+  width: 100%;
+  border-radius: 0 0 12px 12px;
+
+  :global(.ant-card-head-title){
+    text-align: center;
+  }
+  :global(.ant-image){
+    width: 100% !important;
+  }
+  :global(.ant-descriptions-item-container){
+    align-items: center;
+  }
+}
+.requestCardDescription{
+  :global(.ant-descriptions-item-label){
+    align-items: center !important;
+  }
+  :global(.ant-descriptions-item-label > *:first-child) {
+    margin-right: 5px !important;
+  }
+}
+.startPhoto :global(.ant-image-img) {
+  width: 900px;
+}
+.requestParticipantTag{
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-inline-end: 0;
+  line-height: 1.2;
+  padding: 5px;
+  span{
+    display: flex;
+    align-items: center;
+  }
+}
+.requestParticipantTag:hover{
+  opacity: 0.7;
+}
+.cardContainer{
+  width: 600px;
+  margin: 12px auto 0;
+  :global(.ant-divider){
+    margin: 24px 0;
+  }
+}
+.requestCardButtons{
+  display: flex;
+  justify-content: center;
+}
+.participantsContainer{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 5px;
+}
+.errorAlert{
+  margin-bottom: 5px;
+}
+.leaderTooltip{
+  height: 20px;
+  width: 20px;
+  img{
+    height: 20px;
+    width: 20px;
+  }
+}
+.driverTooltip{
+  height: 20px;
+  width: 20px;
+  padding-right:2px;
+  img{
+    height: 20px;
+    width: 20px;
+  }
+}
+.avatar{
+  margin-right: 3px;
+}
+.mapPlaceContainer{
+  width: 100%;
+  height: 400px;
+  padding: 5px 0;
+}
+.requestCardDescription{
+  :global(.ant-descriptions-item-label){
+    font-size: 1rem;
+  }
+  :global(.ant-descriptions-item-content){
+    font-size: 1rem;
+  }
+}
+.viewModeSegmented{
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-sizing: border-box;
+}
+.subInfo{
+  color: rgba(0, 0, 0, 0.45);
+}
+.requestFormCard{
+  box-sizing: border-box;
+  border: 0;
+  :global(.ant-card-head-title){
+    white-space: wrap;
+  }
+}
+.buttonText{
+  color: #CF1322;
+  text-align: center;
+  margin: 0;
+}
+.participantContainer{
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.participantLinkContainer{
+  min-width: 25px;
+  min-height: 25px;
+  max-height: 25px;
+  max-width: 25px;
+  img{
+    width: 100%;
+    height: 100%;
+  }
+}
+.driverCandidatesButtons{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+@media (max-width: 620px) {
+  .cardContainer{
+    width: 400px;
+  }
+  .skeletonCard{
+    width: 400px;
+  }
+}
+@media (max-width: 420px){
+  .cardContainer{
+    width: 300px;
+  }
+  .skeletonCard{
+    width: 300px;
+  }
+}
+
+.requestWarning{
+  color: red;
+  text-align: center;
+}
+.modeSwitcherContainer {
+  width: 100%;
+  margin-bottom: 0;
+}

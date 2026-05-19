@@ -1,0 +1,41 @@
+﻿FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+
+USER root
+COPY ["certs/rootCA.pem", "/usr/local/share/ca-certificates/localtest-rootCA.crt"]
+RUN update-ca-certificates
+
+USER $APP_UID
+
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+COPY ["TS.API/TS.API.csproj", "TS.API/"]
+COPY ["TS.App/TS.App.csproj", "TS.App/"]
+COPY ["TS.Domain/TS.Domain.csproj", "TS.Domain/"]
+COPY ["TS.NotificationsQueue/TS.NotificationsQueue.csproj", "TS.NotificationsQueue/"]
+COPY ["TS.Notification/TS.Notification.csproj", "TS.Notification/"]
+COPY ["TS.Persistence/TS.Persistence.csproj", "TS.Persistence/"]
+COPY ["TS.IdentityServices/TS.IdentityServices.csproj", "TS.IdentityServices/"]
+COPY ["TS.Redis/TS.Redis.csproj", "TS.Redis/"]
+COPY ["TS.S3/TS.S3.csproj", "TS.S3/"]
+COPY ["TS.Telegram/TS.Telegram.csproj", "TS.Telegram/"]
+COPY ["TS.WebPush/TS.WebPush.csproj", "TS.WebPush/"]
+COPY ["TS.Ollama/TS.Ollama.csproj", "TS.Ollama/"]
+COPY ["TS.ModerationQueue/TS.ModerationQueue.csproj", "TS.ModerationQueue/"]
+RUN dotnet restore "TS.API/TS.API.csproj"
+COPY . .
+WORKDIR "/src/TS.API"
+RUN dotnet build "./TS.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./TS.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "TS.API.dll"]

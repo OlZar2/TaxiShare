@@ -1,0 +1,84 @@
+﻿@{
+    Layout = null;
+    var homeRef = "https://app.localtest.me/";
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Соцсеть уже привязана</title>
+</head>
+<body style="
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background-color:#eaeefe;
+    color:black;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    padding:2rem;
+">
+    <div style="text-align:center; max-width:30rem;">
+        <div style="
+            font-size:3rem;
+            font-weight:700;
+            line-height:1;
+            color:black;
+            letter-spacing:-0.05em;
+        ">⚠️</div>
+
+        <h1 style="
+            font-size:1.25rem;
+            font-weight:600;
+            margin-top:1rem;
+            color:black;
+        ">Эта соцсеть уже занята</h1>
+
+        <p style="font-size:1rem; color:#94a3b8; margin-top:0.75rem; line-height:1.6;">
+            Невозможно прикрепить выбранную социальную сеть к вашему аккаунту,
+            потому что она уже привязана к другому пользователю.
+        </p>
+
+        <div style="
+            margin-top:1.5rem;
+            display:flex;
+            gap:0.75rem;
+            justify-content:center;
+            align-items:center;
+            flex-wrap:wrap;
+        ">
+            <a asp-route="ExternalLogin"
+               style="
+                    display:inline-flex;
+                    align-items:center;
+                    justify-content:center;
+                    background-color:#334155;
+                    color:white;
+                    font-weight:600;
+                    border-radius:0.75rem;
+                    padding:0.75rem 1rem;
+                    border:none;
+                    cursor:pointer;
+                    text-decoration:none;
+               ">
+                Выбрать другой способ
+            </a>
+
+            <a href="@homeRef"
+               style="
+                    display:inline-block;
+                    background-color:transparent;
+                    color:#475569;
+                    font-weight:600;
+                    border-radius:0.75rem;
+                    padding:0.75rem 1rem;
+                    text-decoration:none;
+                    border:1px solid rgba(71,85,105,0.08);
+               ">
+                На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+﻿.requestFormSubmitButton{
+  width: 25%;
+}
+.errorAlert{
+  :global(.ant-row){
+    justify-content: center;
+  }
+}
+.requestFormCard {
+  width: 600px;
+  margin: 10px auto 0;
+  :global(.ant-card-head){
+    text-align: center;
+  }
+  :global(.ant-select-selection-item){
+    color: black !important;
+  }
+}
+
+.buttonContainer{
+  text-align: center;
+}
+
+.timePicker{
+  max-width: 140px;
+}
+.timePickerFormItem{
+  :global(.ant-form-item-control-input-content){
+  }
+}
+
+.mapPlaceContainer{
+  width: 100%;
+  height: 400px;
+}
+
+.requestFormCard{
+  :global(.ant-select-selector){
+    background-color: white !important;
+  }
+  :global(.ant-select-arrow){
+    display: none !important;
+  }
+}
+
+input:disabled{
+  background-color: #eee !important;
+}
+
+@media (max-width: 768px) {
+  .requestFormCard{
+    width: 400px;
+
+    :global(.ant-form-item){
+      margin-bottom: 15px;
+    }
+    :global(.ant-form-item-label){
+      padding-bottom: 5px;
+    }
+  }
+}
+
+@media (max-width: 420px){
+  .requestFormCard{
+    width: 300px;
+  }
+  .requestFormSubmitButton{
+    width: 35%;
+  }
+}

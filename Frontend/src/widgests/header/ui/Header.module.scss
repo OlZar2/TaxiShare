@@ -1,0 +1,91 @@
+.header{
+    background-color: white;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+.headerContainer{
+    max-width: 1440px;
+    padding: 20px 15px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logoImageContainer{
+    width: 40px;
+    img{
+        width: 100%;
+        height: 100%;
+    }
+}
+.createRequestButtonContainer{
+    width: 30%;
+}
+.requestsTogglerButtonContainer{
+    width: 30%;
+}
+.profileButtonContainer{
+    width:64px;
+    display: flex;
+    justify-content: flex-end;
+}
+.createRequestButton{
+    width: 100%;
+    font-size: 1rem;
+    padding: 20px;
+}
+.avatar{
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+.profileShimmer {
+  width: 64px;
+  height: 42px;
+  background: linear-gradient(
+                  90deg,
+                  rgba(#979797, 0) 0,
+                  rgba(#979797, 0.2) 20%,
+                  rgba(#979797, 0.5) 60%,
+                  rgba(#979797, 0)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.notificationBellContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .logoContainer{
+    display: none;
+  }
+  .requestsTogglerButtonContainer{
+    width: 40%;
+  }
+}
+
+@media (max-width: 440px) {
+  .header{
+    :global(.ant-btn){
+      font-size: 0.9rem;
+      padding: 17px;
+    }
+    :global(.ant-segmented-item-label){
+      font-size: 0.9rem !important;
+    }
+  }
+}

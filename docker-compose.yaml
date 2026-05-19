@@ -1,0 +1,154 @@
+services:
+  api:
+    image: olzar/ts-api:1.1
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Database=${MSSQL_DATABASE:-TaxiShareDatabase};User Id=sa;Password=${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+
+      # Secrets passed directly via environment variables
+      JweOptions__EncryptionKey: "${JWE_ENCRYPTION_KEY:?Set JWE_ENCRYPTION_KEY}"
+
+      BotConfiguration__BotWebhookUrl: "${BOT_WEBHOOK_URL:?Set BOT_WEBHOOK_URL}"
+      BotConfiguration__SecretToken: "${BOT_SECRET_TOKEN:?Set BOT_SECRET_TOKEN}"
+      BotConfiguration__BotToken: "${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN}"
+
+      WebPushOptions__Subject: "${WEB_PUSH_SUBJECT:?Set WEB_PUSH_SUBJECT}"
+      WebPushOptions__PublicKey: "${WEB_PUSH_PUBLIC_KEY:?Set WEB_PUSH_PUBLIC_KEY}"
+      WebPushOptions__PrivateKey: "${WEB_PUSH_PRIVATE_KEY:?Set WEB_PUSH_PRIVATE_KEY}"
+
+      S3StorageOptions__ServiceURL: "${S3_SERVICE_URL:-https://s3.yandexcloud.net}"
+      S3StorageOptions__BucketName: "${S3_BUCKET_NAME:?Set S3_BUCKET_NAME}"
+      S3StorageOptions__Region: "${S3_REGION:-ru-central1}"
+      S3StorageOptions__ImageBucketURL: "${S3_IMAGE_BUCKET_URL:?Set S3_IMAGE_BUCKET_URL}"
+      S3StorageOptions__AccessKey: "${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}"
+      S3StorageOptions__SecretKey: "${S3_SECRET_KEY:?Set S3_SECRET_KEY}"
+
+      OllamaOptions__BaseUrl: "http://ollama:11434"
+      RedisOptions__ServerUri: "redis"
+
+      CorsOptions__Spa__Uri: "${SPA_URI:?Set SPA_URI}"
+      AuthorizationOptions__IssuerUri: "${AUTH_ISSUER_URI:?Set AUTH_ISSUER_URI}"
+      FrontendAddressesOptions__RequestPageAddress: "${REQUEST_PAGE_ADDRESS:?Set REQUEST_PAGE_ADDRESS}"
+
+    depends_on:
+      - mssql
+      - ollama
+      - redis
+    expose:
+      - "8080"
+    networks:
+      - taxishare-net
+
+  auth:
+    image: olzar/ts-auth:1.1
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Database=${MSSQL_DATABASE:-TaxiShareDatabase};User Id=sa;Password=${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;"
+
+      # Secrets passed directly via environment variables
+      VkAuthOptions__ApiToken: "${VK_API_TOKEN:?Set VK_API_TOKEN}"
+      VkAuthOptions__ClientId: "${VK_CLIENT_ID:?Set VK_CLIENT_ID}"
+      VkAuthOptions__ClientSecret: "${VK_CLIENT_SECRET:?Set VK_CLIENT_SECRET}"
+
+      JweOptions__EncryptionKey: "${JWE_ENCRYPTION_KEY:?Set JWE_ENCRYPTION_KEY}"
+
+      TelegramOptions__BotName: "${TELEGRAM_BOT_NAME:-TaxiShareBot}"
+      TelegramOptions__BotKey: "${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN}"
+
+      CorsOptions__Spa__Uri: "${SPA_URI:?Set SPA_URI}"
+      RedirectOptions__LogoutRedirect: "${LOGOUT_REDIRECT_URI:?Set LOGOUT_REDIRECT_URI}"
+      RedirectOptions__SpaMainPage: "${SPA_MAIN_PAGE_URI:?Set SPA_MAIN_PAGE_URI}"
+      MyCookieOptions__Domain: "${COOKIE_DOMAIN:?Set COOKIE_DOMAIN}"
+
+      OpenIddictOptions__IssuerUri: "${AUTH_ISSUER_URI:?Set AUTH_ISSUER_URI}"
+      ClientOptions__RedirectUri: "${CLIENT_REDIRECT_URI:?Set CLIENT_REDIRECT_URI}"
+
+    depends_on:
+      - mssql
+      - redis
+    expose:
+      - "8080"
+    networks:
+      - taxishare-net
+
+  frontend:
+    image: olzar/ts-app:1.1
+    expose:
+      - "80"
+    networks:
+      - taxishare-net
+
+  gateway:
+    image: olzar/ts-nginx-light-proxy:1.0
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /opt/taxishare/certbot/conf:/etc/letsencrypt:ro
+      - /opt/taxishare/certbot/www:/var/www/certbot:ro
+    depends_on:
+      - api
+      - auth
+      - frontend
+    restart: unless-stopped
+    networks:
+      - taxishare-net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ts-ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    volumes:
+      - ollama-data:/root/.ollama
+    expose:
+      - "11434"
+    restart: unless-stopped
+    networks:
+      - taxishare-net
+
+  mssql:
+    image: olzar/ts-mssql:1.0
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    restart: unless-stopped
+    networks:
+      - taxishare-net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: ts-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    networks:
+      - taxishare-net
+
+  certbot:
+    image: certbot/certbot:latest
+    profiles:
+      - certbot
+    volumes:
+      - /opt/taxishare/certbot/conf:/etc/letsencrypt
+      - /opt/taxishare/certbot/www:/var/www/certbot
+
+volumes:
+  ollama-data:
+  mssql-data:
+  redis-data:
+
+networks:
+  taxishare-net:

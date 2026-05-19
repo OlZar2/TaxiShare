@@ -1,0 +1,127 @@
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortRequest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+
+  padding: 3px 6px;
+  border-radius: 6px;
+
+  font-size: 11px;
+  line-height: 14px;
+  text-decoration: none;
+
+  border: 1px solid transparent;
+
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.shortRequestTime {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.shortRequestStatus {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Цвета заявок */
+.driverRequest {
+  background: #0958d9;
+  border-color: #003eb3;
+  color: #fff;
+}
+
+.participantRequest {
+  background: #389e0d;
+  border-color: #237804;
+  color: #fff;
+}
+
+.candidateRequest {
+  background: #d46b08;
+  border-color: #ad4e00;
+  color: #fff;
+}
+
+.oldRequest {
+  background: #595959;
+  border-color: #434343;
+  color: #fff;
+}
+
+.defaultRequest {
+  background: #1677ff;
+  border-color: #0958d9;
+  color: #fff;
+}
+
+.more {
+  font-size: 12px;
+  color: #595959;
+  padding-left: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.timelineContainer {
+  margin-top: 30px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.timelineItem {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.timelineTime {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.timelineRoute {
+  margin-top: 4px;
+}
+
+.timelineInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #666;
+  font-size: 13px;
+}
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 0 16px;
+}
+
+.calendarTitle {
+  min-width: 160px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: capitalize;
+}

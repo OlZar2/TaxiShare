@@ -1,0 +1,69 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 200px;
+}
+
+.timeInput {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 6px 36px 6px 10px;
+  font-size: 14px;
+  line-height: normal;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #000;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.timeInput:focus {
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24,144,255,0.08);
+}
+
+.timeInput::-webkit-clear-button,
+.timeInput::-webkit-outer-spin-button,
+.timeInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.timeInput::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: block;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.timeInput::-moz-focus-inner {
+  border: 0;
+}
+
+.container{
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.iconContainer{
+  position: relative;
+  right: 25px;
+  bottom: 8px;
+  width: 0px;
+  height: 0px;
+}
+
+.icon {
+  position: relative;
+  pointer-events: none;
+  color: #8c8c8c;
+  align-items: center;
+  height: 100%;
+}

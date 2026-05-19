@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+      <UserSecretsId>84dcf077-96f5-454f-aa5c-f86b42c8ea27</UserSecretsId>
+      <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.9" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="OpenIddict.Validation.AspNetCore" Version="7.1.0" />
+      <PackageReference Include="OpenIddict.Validation.SystemNetHttp" Version="7.1.0" />
+      <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.5" />
+      <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="9.0.5" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TS.App\TS.App.csproj" />
+      <ProjectReference Include="..\TS.ModerationQueue\TS.ModerationQueue.csproj" />
+      <ProjectReference Include="..\TS.NotificationsQueue\TS.NotificationsQueue.csproj" />
+      <ProjectReference Include="..\TS.Ollama\TS.Ollama.csproj" />
+      <ProjectReference Include="..\TS.Persistence\TS.Persistence.csproj" />
+      <ProjectReference Include="..\TS.Redis\TS.Redis.csproj" />
+      <ProjectReference Include="..\TS.S3\TS.S3.csproj" />
+      <ProjectReference Include="..\TS.Telegram\TS.Telegram.csproj" />
+      <ProjectReference Include="..\TS.WebPush\TS.WebPush.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Services\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
+    </ItemGroup>
+
+</Project>

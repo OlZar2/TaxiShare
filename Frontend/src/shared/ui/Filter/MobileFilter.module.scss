@@ -1,0 +1,36 @@
+.mobileFilterButtonContainer{
+  display: none;
+  justify-content: end;
+  align-items: center;
+  line-height: 1;
+  gap: 2px;
+}
+.mobileFilterInput{
+  width: 200px;
+}
+.mobileFilterInputTitle{
+  margin: 0 0 3px;
+}
+.mobileFilterInput{
+  margin-bottom: 10px;
+}
+.mobileFilterDrawer{
+  :global(.ant-drawer-body){
+    padding-top: 10px;
+  }
+}
+.mobileFilterActionsContainer{
+  display: flex;
+  gap: 5px;
+}
+.filterMessage{
+  color: #CF1322;
+  font-size: 0.8rem;
+  margin: -10px 0 0;
+}
+
+@media (max-width: 768px) {
+  .mobileFilterButtonContainer{
+    display: flex;
+  }
+}

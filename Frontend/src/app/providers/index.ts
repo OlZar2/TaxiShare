@@ -1,0 +1,1 @@
+export { AuthProvider } from '@/app/providers/requiredAuth/AuthProvider.tsx';

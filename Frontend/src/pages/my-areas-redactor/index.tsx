@@ -1,0 +1,1 @@
+export {AreasRedactor} from './AreasRedactor.tsx'
